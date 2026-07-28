@@ -170,7 +170,7 @@ def calculate_iou(depth1, c2w1, K1, depth2, c2w2, K2):
 
     # Check if c2w2[:3, :3] is invertible
     if torch.det(c2w2[:3, :3]) == 0:
-        return 0, False  # Calculation failed
+        return 0.0  # Calculation failed
 
     # Project world points to second camera
     pixels_cam2 = torch.linalg.inv(c2w2[:3, :3]) @ (pixels_world - c2w2[:3, 3:4])
