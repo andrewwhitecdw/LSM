@@ -20,7 +20,7 @@ class ScanNetProcessor(BaseSceneProcessor):
     def get_all_scene_paths(self) -> List[str]:
         return [os.path.join(self.config.root_dir, scene_name) for scene_name in os.listdir(self.config.root_dir)]
     
-    def get_all_frame_paths(self, scene_path: str) -> Dict[str, List[str]]:
+    def get_all_frame_paths(self, scene_path: str) -> Dict[int, List[str]]:
         folders = {
             'color': os.path.join(scene_path, "color"),
             'depth': os.path.join(scene_path, "depth"),
