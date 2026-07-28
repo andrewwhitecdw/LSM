@@ -25,10 +25,11 @@ class Scannetpp(BaseStereoViewDataset):
         images = {} # scene_name -> list of image_paths
         for scene_name in scene_names:
             images_paths = os.listdir(osp.join(self.ROOT, scene_name, 'dslr', 'rgb_resized_undistorted'))
+            images_paths.sort()
             if len(images_paths) > self.max_images:
                 # uniformly sample images
-                images_paths = images_paths[::len(images_paths) // self.max_images]
-            images_paths.sort()
+                step = len(images_paths) / self.max_images
+                images_paths = [images_paths[min(int(i * step), len(images_paths) - 1)] for i in range(self.max_images)]
             frame_num = len(images_paths)
             scene_combinations = [(i, j)
                                 for i, j in itertools.combinations(range(frame_num), 2)
