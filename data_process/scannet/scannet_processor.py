@@ -59,7 +59,7 @@ class ScanNetProcessor(BaseSceneProcessor):
         """
         Get instance id to class map from scene_path
         """
-        aggregation_path = os.path.join(scene_path, f"{scene_path.split('/')[-1]}.aggregation.json")
+        aggregation_path = os.path.join(scene_path, f"{os.path.basename(os.path.normpath(scene_path))}.aggregation.json")
         aggregation = json.load(open(aggregation_path))
         instance_id_to_class_map = {
             item['id'] + 1: item['label'] for item in aggregation['segGroups'] if item['label'] not in self.config.unused_classes}
