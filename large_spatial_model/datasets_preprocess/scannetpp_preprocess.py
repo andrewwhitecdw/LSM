@@ -15,6 +15,8 @@ def process_scene_on_gpu(gpu_id, scene_names, data_root, output_queue):
         #     print(f"Scene {scene_name} already processed, skipping")
         #     continue
         pairs, images = process_scene(data_root, scene_name)
+        local_pairs[scene_name] = pairs
+        local_images[scene_name] = images
         np.savez_compressed(save_path, pairs=pairs, images=images)
 
     output_queue.put((local_pairs, local_images))
