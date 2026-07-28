@@ -91,7 +91,8 @@ class ScanNetProcessor(BaseSceneProcessor):
             }
         except Exception as e:
             # Ensure GPU memory is cleared even if an error occurs
-            torch.cuda.empty_cache()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
             raise e
 
 if __name__ == "__main__":
