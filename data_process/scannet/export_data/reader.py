@@ -17,11 +17,9 @@ parser.add_argument('--frame_skip', type=int, default=1, help='process every nth
 parser.add_argument('--image_size', nargs=2, type=int, help='resize images to this size (height width)')
 parser.set_defaults(export_depth_images=False, export_color_images=False, export_poses=False, export_intrinsics=False, use_parallel=False)
 
-opt = parser.parse_args()
-print(opt)
-
-
 def main():
+    opt = parser.parse_args()
+    print(opt)
     if not os.path.exists(opt.output_path):
         os.makedirs(opt.output_path)
     
