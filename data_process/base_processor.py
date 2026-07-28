@@ -338,7 +338,7 @@ class BaseSceneProcessor:
             }
 
             for name, tensor in tensors_to_check.items():
-                if torch.isnan(tensor).any() or torch.isinf(tensor).any():
+                if tensor.is_floating_point() and (torch.isnan(tensor).any() or torch.isinf(tensor).any()):
                     print(f"Invalid {name} data found in frame {i} of scene {scene_path}")
                     frame_valid = False
                     break
