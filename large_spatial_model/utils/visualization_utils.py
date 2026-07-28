@@ -175,6 +175,8 @@ def batch_visualize_tensor_global_pca(tensor_batch, num_components=3):
     return output_tensor
 
 def depth_to_colormap(depth_tensor, colormap='jet'):
+    if depth_tensor.dim() == 3:
+        depth_tensor = depth_tensor.unsqueeze(1)
     B, _, _, _ = depth_tensor.shape
 
     depth_tensor = (depth_tensor - depth_tensor.min()) / (depth_tensor.max() - depth_tensor.min())
